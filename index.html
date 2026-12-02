@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MONO — Compact Disc Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,400&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Full-bleed WebGL 3D Stage -->
+    <canvas id="stage-canvas" aria-label="Interactive 3D Compact Disc Archive"></canvas>
+
+    <!-- Archival paper grain atmosphere overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Top Centered Minimal Navigation -->
+    <header class="top-nav">
+      <button class="nav-brand" id="nav-brand" type="button" aria-label="MONO Archive Home">
+        MONO
+      </button>
+      <nav class="nav-links" aria-label="Archive navigation">
+        <button class="nav-link is-active" id="nav-albums" type="button">
+          Albums
+          <span class="nav-dot" aria-hidden="true"></span>
+        </button>
+        <button class="nav-link" id="nav-inspect" type="button">
+          Inspect
+          <span class="nav-dot" aria-hidden="true"></span>
+        </button>
+        <button class="nav-link nav-link--index" id="nav-index" type="button" aria-expanded="false">
+          <span>Index</span>
+          <svg class="nav-chevron" width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true">
+            <path d="M1 1L4.5 4.5L8 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Top-Left Editorial Specification Block -->
+    <aside class="album-meta" id="album-meta" aria-live="polite">
+      <div class="meta-title-wrap" id="meta-title-wrap"></div>
+      <div class="meta-table" id="meta-table"></div>
+    </aside>
+
+    <!-- Bottom-Center Critic Pull Quotes -->
+    <section class="press-quotes" id="press-quotes" aria-label="Critical acclaim"></section>
+
+    <!-- Whisper-Quiet Bottom-Right Rail Counter & Navigation -->
+    <div class="rail-hud" id="rail-hud">
+      <div class="rail-controls">
+        <button class="hud-btn" id="btn-prev" type="button" aria-label="Previous album">←</button>
+        <span class="hud-counter" id="hud-counter">01 / 10</span>
+        <button class="hud-btn" id="btn-next" type="button" aria-label="Next album">→</button>
+      </div>
+      <div class="hud-hint">SCROLL · DRAG · CLICK DISC</div>
+    </div>
+
+    <!-- 3D Disc Inspect Liner Notes Panel -->
+    <aside class="inspect-drawer" id="inspect-drawer" aria-hidden="true">
+      <div class="inspect-inner" id="inspect-inner"></div>
+    </aside>
+
+    <!-- Subtle Inspect Drag Hint (Bottom-Left during Inspect Mode) -->
+    <div class="inspect-hint" id="inspect-hint" aria-hidden="true">
+      DRAG TO ORBIT 360° · PRESS F TO FLIP · ESC TO RETURN
+    </div>
+
+    <!-- Full Editorial Discography Index Overlay -->
+    <div class="index-overlay" id="index-overlay" aria-hidden="true" role="dialog" aria-label="Album Index">
+      <div class="index-container">
+        <div class="index-header">
+          <span class="index-kicker">CATALOGUE ARCHIVE · 10 PRESSINGS</span>
+          <button class="index-close" id="index-close" type="button">CLOSE ×</button>
+        </div>
+        <div class="index-body">
+          <div class="index-list" id="index-list"></div>
+          <div class="index-preview" id="index-preview">
+            <div class="index-preview-frame">
+              <img id="index-preview-img" src="" alt="" />
+            </div>
+            <div class="index-preview-caption" id="index-preview-caption"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
